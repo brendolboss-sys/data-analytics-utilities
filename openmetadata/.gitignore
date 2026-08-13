@@ -1,0 +1,3 @@
+# Dados de runtime do PostgreSQL do OpenMetadata (bind mount do compose).
+# Criado com owner root ao subir o stack; nao deve ser versionado.
+docker-volume/

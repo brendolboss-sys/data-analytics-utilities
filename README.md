@@ -1,9 +1,10 @@
 # Data-Analytics-Utilities
 
-Repositório pessoal de apoio ao trabalho de análise de dados. Reúne duas frentes:
+Repositório pessoal de apoio ao trabalho de análise de dados. Reúne três frentes:
 
 1. **Setup de ambiente** — guias de instalação das ferramentas que eu uso, em [`install/`](install/README.md), para não repesquisar o mesmo passo a passo a cada máquina nova ou reinstalação.
-2. **Utilidades** — scripts, queries e automações reaproveitáveis do dia a dia (ainda sendo populado).
+2. **Ambientes prontos** — stacks em Docker Compose que sobem com um comando, como o [OpenMetadata](openmetadata/README.md) em `openmetadata/`.
+3. **Utilidades** — scripts, queries e automações reaproveitáveis do dia a dia (ainda sendo populado).
 
 Tudo em português e escrito para consulta rápida: cada guia tem requisitos, comandos prontos para copiar, uma etapa de verificação e uma seção de erros reais com a correção.
 
@@ -15,6 +16,7 @@ Tudo em português e escrito para consulta rápida: cada guia tem requisitos, co
 | Data warehouse | BigQuery (GCP) |
 | Análise e automação | Python (pandas, Jupyter) |
 | Transformação e orquestração | dbt, Airflow |
+| Governança e catálogo | OpenMetadata |
 | Ambiente | WSL2, Docker, Git |
 
 ## Estrutura
@@ -22,6 +24,7 @@ Tudo em português e escrito para consulta rápida: cada guia tem requisitos, co
 ```
 .
 ├── install/          # guias de instalação de ferramentas (ver índice)
+├── openmetadata/     # catálogo de dados local via Docker Compose
 └── README.md
 ```
 
@@ -52,6 +55,15 @@ Tudo em português e escrito para consulta rápida: cada guia tem requisitos, co
 |---|---|---|
 | [GitHub Desktop](install/github-desktop.md) | Windows / Ubuntu | No Linux é fork da comunidade, não build oficial |
 | [Obsidian](install/obsidian-windows.md) | Windows | Cofre dentro de repositório Git, com `.gitignore` sugerido |
+
+## Ambientes prontos (Docker Compose)
+
+| Ambiente | O que é | Como subir |
+|---|---|---|
+| [OpenMetadata](openmetadata/README.md) | Catálogo de dados: busca de tabelas, descrição de colunas, lineage e profiler. Já vem com um Postgres de demonstração (`shop_demo`) populado para testar a ingestão | `cd openmetadata && docker compose up -d` → http://localhost:8585 |
+
+> Precisa de ~8 GB de RAM livres e ~8 GB de disco. O README da pasta tem o passo a passo
+> completo, explicado do zero, e a lista de erros comuns.
 
 ## Convenções
 
